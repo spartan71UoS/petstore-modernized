@@ -33,6 +33,7 @@
 <table>
     <thead>
     <tr>
+        <th>Image</th>
         <th>Category</th>
         <th>Product</th>
         <th>Description</th>
@@ -41,6 +42,12 @@
     </thead>
     <tbody>
     <tr th:each="p : ${products}">
+        <td>
+            <img th:if="${p.imageUrl != null and !p.imageUrl.isEmpty()}"
+                 th:src="@{'/images/' + ${p.imageUrl}}"
+                 th:alt="${p.name}"
+                 style="width: 72px; height: auto; border-radius: 4px;"/>
+        </td>
         <td th:text="${p.categoryId}">FISH</td>
         <td>
             <strong th:text="${p.name}">Angelfish</strong><br/>

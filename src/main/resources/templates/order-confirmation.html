@@ -1,32 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Shopping Cart</title></head>
+<head><title>Order Submitted</title></head>
 <body style="font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto;">
-<h2>Shopping Cart</h2>
-<p><a th:href="@{/}">&larr; Continue Shopping</a></p>
-<div th:if="${cart.empty}">Your cart is currently empty.</div>
-<table th:unless="${cart.empty}" border="1" cellpadding="8" cellspacing="0" width="100%">
-    <tr><th>Item ID</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Action</th></tr>
-    <tr th:each="ci : ${cart.items}">
-        <td th:text="${ci.itemId}">EST-1</td>
-        <td th:text="${ci.description}">Large Angelfish</td>
-        <td th:text="${ci.quantity}">1</td>
-        <td th:text="'$' + ${ci.unitPrice}">$16.50</td>
-        <td th:text="'$' + ${ci.total}">$16.50</td>
-        <td>
-            <form th:action="@{'/cart/remove/' + ${ci.itemId}}" method="post">
-                <button type="submit">Remove</button>
-            </form>
-        </td>
-    </tr>
-</table>
-<div th:unless="${cart.empty}" style="margin-top: 1rem;">
-    <strong>Subtotal: $<span th:text="${cart.subTotal}">0.00</span></strong>
-    <form th:action="@{/checkout}" method="post" style="margin-top: 1rem;">
-        <button type="submit" style="background:#2e7d32;color:#fff;padding:0.6rem 1.2rem;border:none;">
-            Proceed to Checkout (Login: j2ee / j2ee)
-        </button>
-    </form>
-</div>
+<h2>Order Submitted Successfully</h2>
+<p>Order ID: <strong th:text="${order.id}">ORD-123</strong> | Status: <strong th:text="${order.status}">SUBMITTED</strong></p>
+<p>Total Charged: <strong>$<span th:text="${order.totalPrice}">0.00</span></strong></p>
+<p><a th:href="@{/orders}">View Order History</a> | <a th:href="@{/}">Back to Storefront</a></p>
 </body>
 </html>
