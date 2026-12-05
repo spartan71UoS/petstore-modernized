@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>J2EE Pet Store — Modernized (Spring Boot + MongoDB)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2e7d32; padding-bottom: 1rem; }
+        nav a { margin-right: 1rem; text-decoration: none; font-weight: 600; color: #1b5e20; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+        th, td { border: 1px solid #ddd; padding: 0.75rem; text-align: left; }
+        th { background: #f4f6f4; }
+        button { background: #2e7d32; color: white; border: none; padding: 0.4rem 0.8rem; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<header>
+    <div><img th:src="@{/images/logo-topbar.gif}" alt="Pet Store Logo"/></div>
+    <div>
+        <a th:href="@{/}">All Pets</a> |
+        <a th:href="@{/cart}">Cart (<span th:text="${cartCount}">0</span>)</a> |
+        <a th:href="@{/orders}">My Orders</a>
+    </div>
+</header>
+
+<nav style="margin-top: 1rem;">
+    <a th:each="cat : ${categories}" th:href="@{'/category/' + ${cat}}" th:text="${cat}">CATEGORY</a>
+    <form th:action="@{/search}" method="get" style="display:inline; margin-left: 1rem;">
+        <input type="text" name="q" th:value="${query}" placeholder="Search pets..."/>
+        <button type="submit">Search</button>
+    </form>
+</nav>
+
+<table>
+    <thead>
+    <tr>
+        <th>Category</th>
+        <th>Product</th>
+        <th>Description</th>
+        <th>Available SKUs (MongoDB Embedded Items)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.categoryId}">FISH</td>
+        <td>
+            <strong th:text="${p.name}">Angelfish</strong><br/>
+            <small th:text="${p.id}">FI-SW-01</small>
+        </td>
+        <td th:utext="${p.description}">Description</td>
+        <td>
+            <div th:each="item : ${p.items}" style="margin-bottom: 0.5rem;">
+                <span th:text="${item.itemId} + ' — ' + ${item.attribute1} + ' ($' + ${item.listPrice} + ')'">EST-1</span>
+                <form th:action="@{'/cart/add/' + ${item.itemId}}" method="post" style="display:inline;">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
