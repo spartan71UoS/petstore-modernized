@@ -22,7 +22,7 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/category/**", "/search", "/images/**", "/css/**", "/api/catalog/**", "/cart/**").permitAll()
+                        .requestMatchers("/", "/category/**", "/search","/register", "/images/**", "/css/**", "/api/catalog/**", "/cart/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())

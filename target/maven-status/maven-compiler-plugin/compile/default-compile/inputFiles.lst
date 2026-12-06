@@ -11,4 +11,5 @@
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/repository/OrderRepository.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/repository/ProductRepository.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/security/MongoUserDetailsService.java
+/Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/web/AuthController.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/web/StorefrontController.java

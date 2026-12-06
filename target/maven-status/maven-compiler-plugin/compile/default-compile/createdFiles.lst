@@ -1,6 +1,7 @@
 com/modernization/petstore/model/Order$OrderLineItem.class
 com/modernization/petstore/model/Order.class
 com/modernization/petstore/model/Customer.class
+com/modernization/petstore/web/AuthController.class
 com/modernization/petstore/order/OrderSubmissionPort.class
 com/modernization/petstore/model/Product.class
 com/modernization/petstore/model/Customer$ContactInfo.class
