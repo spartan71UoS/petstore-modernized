@@ -12,6 +12,7 @@ com/modernization/petstore/model/Customer$CreditCard.class
 com/modernization/petstore/repository/OrderRepository.class
 com/modernization/petstore/repository/ProductRepository.class
 com/modernization/petstore/bootstrap/DatabaseSeeder.class
+com/modernization/petstore/config/WebConfig.class
 com/modernization/petstore/model/Product$LocalizedDetail.class
 com/modernization/petstore/repository/CustomerRepository.class
 com/modernization/petstore/web/StorefrontController.class
@@ -21,3 +22,4 @@ com/modernization/petstore/PetstoreApplication.class
 com/modernization/petstore/order/CheckoutService.class
 com/modernization/petstore/security/MongoUserDetailsService.class
 com/modernization/petstore/cart/ShoppingCart.class
+com/modernization/petstore/config/SessionAuditLogger.class

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In - J2EE PetStore</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f7; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 340px; }
+        h2 { margin-top: 0; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #0066ff; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 8px; }
+        button:hover { background: #0052cc; }
+        .msg { font-size: 14px; text-align: center; margin-bottom: 10px; }
+        .error { color: #d93025; }
+        .success { color: #188038; }
+        .footer { text-align: center; margin-top: 16px; font-size: 14px; }
+        .footer a { color: #0066ff; text-decoration: none; font-weight: 500; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Sign in to PetStore</h2>
+    <div th:if="${param.error}" class="msg error">Invalid username or password.</div>
+    <div th:if="${param.registered}" class="msg success">Account created! Please sign in to continue.</div>
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Username (e.g. j2ee)" required autofocus />
+        <input type="password" name="password" placeholder="Password (e.g. j2ee)" required />
+        <button type="submit">Sign in</button>
+    </form>
+    <div class="footer">
+        New user? <a th:href="@{/register}">Create an account</a>
+    </div>
+</div>
+</body>
+</html>

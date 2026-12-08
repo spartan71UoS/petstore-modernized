@@ -20,6 +20,11 @@ public class AuthController {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
+    }
+
     @GetMapping("/register")
     public String showRegisterForm() {
         return "register";
@@ -63,6 +68,6 @@ public class AuthController {
 
         customerRepository.save(customer);
 
-        return "redirect:/login";
+        return "redirect:/login?registered";
     }
 }

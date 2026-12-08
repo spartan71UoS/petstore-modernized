@@ -22,11 +22,21 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/category/**", "/search","/register", "/images/**", "/css/**", "/api/catalog/**", "/cart/**").permitAll()
+                        .requestMatchers("/", "/category/**", "/search","/register","/login", "/images/**", "/css/**", "/api/catalog/**", "/cart/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())
-                .formLogin(Customizer.withDefaults());
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/")
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .permitAll()
+                );
         return http.build();
     }
 }

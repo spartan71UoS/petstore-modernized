@@ -2,6 +2,8 @@
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/bootstrap/DatabaseSeeder.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/cart/ShoppingCart.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/config/SecurityConfig.java
+/Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/config/SessionAuditLogger.java
+/Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/config/WebConfig.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/model/Customer.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/model/Order.java
 /Users/swetapatra/IdeaProjects/petstore-modernized/src/main/java/com/modernization/petstore/model/Product.java

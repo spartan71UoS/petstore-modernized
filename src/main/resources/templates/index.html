@@ -16,32 +16,44 @@
 <header>
     <div><img th:src="@{/images/logo-topbar.gif}" alt="Pet Store Logo"/></div>
     <div>
-        <a th:href="@{/}">All Pets</a> |
-        <a th:href="@{/cart}">Cart (<span th:text="${cartCount}">0</span>)</a> |
-        <a th:href="@{/orders}">My Orders</a> |
-        <a th:href="@{/login}">Sign In</a> |
-        <a th:href="@{/register}">Register</a> |
-        <a th:href="@{/logout}">Sign Out</a>
+        <a th:href="@{/(lang='en')}">EN</a> |
+        <a th:href="@{/(lang='ja')}">JA</a> |
+        <a th:href="@{/(lang='zh')}">ZH</a>
+        &nbsp;&bull;&nbsp;
+        <a th:href="@{/}" th:text="#{nav.allPets}">All Pets</a> |
+        <a th:href="@{/cart}"><span th:text="#{nav.cart}">Cart</span> (<span th:text="${cartCount}">0</span>)</a> |
 
+        <!-- Shown when NOT logged in -->
+        <span th:if="${#authentication == null or #authentication.name == 'anonymousUser'}">
+            <a th:href="@{/login}" th:text="#{nav.signIn}">Sign In</a> |
+            <a th:href="@{/register}" th:text="#{nav.register}">Register</a>
+        </span>
+
+        <!-- Shown when LOGGED IN -->
+        <span th:if="${#authentication != null and #authentication.name != 'anonymousUser'}">
+            <span th:text="#{nav.welcome}">Welcome</span>, <strong th:text="${#authentication.name}">j2ee</strong> |
+            <a th:href="@{/orders}" th:text="#{nav.myOrders}">My Orders</a> |
+            <a th:href="@{/logout}" th:text="#{nav.signOut}">Sign Out</a>
+        </span>
     </div>
 </header>
 
 <nav style="margin-top: 1rem;">
     <a th:each="cat : ${categories}" th:href="@{'/category/' + ${cat}}" th:text="${cat}">CATEGORY</a>
     <form th:action="@{/search}" method="get" style="display:inline; margin-left: 1rem;">
-        <input type="text" name="q" th:value="${query}" placeholder="Search pets..."/>
-        <button type="submit">Search</button>
+        <input type="text" name="q" th:value="${query}" th:placeholder="#{search.placeholder}"/>
+        <button type="submit" th:text="#{search.button}">Search</button>
     </form>
 </nav>
 
 <table>
     <thead>
     <tr>
-        <th>Image</th>
-        <th>Category</th>
-        <th>Product</th>
-        <th>Description</th>
-        <th>Available SKUs (MongoDB Embedded Items)</th>
+        <th th:text="#{table.image}">Image</th>
+        <th th:text="#{table.category}">Category</th>
+        <th th:text="#{table.product}">Product</th>
+        <th th:text="#{table.description}">Description</th>
+        <th th:text="#{table.skus}">Available SKUs (MongoDB Embedded Items)</th>
     </tr>
     </thead>
     <tbody>
@@ -62,7 +74,7 @@
             <div th:each="item : ${p.items}" style="margin-bottom: 0.5rem;">
                 <span th:text="${item.itemId} + ' — ' + ${item.attribute1} + ' ($' + ${item.listPrice} + ')'">EST-1</span>
                 <form th:action="@{'/cart/add/' + ${item.itemId}}" method="post" style="display:inline;">
-                    <button type="submit">Add to Cart</button>
+                    <button type="submit" th:text="#{button.addToCart}">Add to Cart</button>
                 </form>
             </div>
         </td>
